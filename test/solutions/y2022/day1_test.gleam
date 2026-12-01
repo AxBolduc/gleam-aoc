@@ -1,4 +1,4 @@
-import aoc/day1
+import aoc/solutions/y2022/day1
 
 const example_input =
   "
