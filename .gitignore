@@ -2,3 +2,7 @@
 *.ez
 /build
 erl_crash.dump
+
+# Puzzle inputs and session token (AoC asks that inputs not be shared)
+/inputs
+.aoc_session
