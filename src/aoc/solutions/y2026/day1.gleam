@@ -29,17 +29,13 @@ fn sort_by_frequency(a: #(String, Int), b: #(String, Int)) -> order.Order {
 fn create_part_frequency_dict(lines: List(String)) {
   lines
   |> list.fold(dict.new(), fn(acc, part) {
-    case part {
-      "" -> acc
-      _ ->
-        acc
-        |> dict.upsert(part, fn(dict_val) {
-          case dict_val {
-            option.Some(val) -> val + 1
-            option.None -> 1
-          }
-        })
-    }
+    acc
+    |> dict.upsert(part, fn(dict_val) {
+      case dict_val {
+        option.Some(val) -> val + 1
+        option.None -> 1
+      }
+    })
   })
 }
 

@@ -2,7 +2,20 @@ import gleam/list
 import gleam/string
 
 pub fn split_input_by_line(input: String) -> List(String) {
-  input |> string.split("\n") |> list.map(string.trim)
+  input
+  |> string.split("\n")
+  |> list.map(string.trim)
+  |> trim_trailing_whitespace
+}
+
+fn trim_trailing_whitespace(split_input: List(String)) -> List(String) {
+  let reversed_list = split_input |> list.reverse
+
+  case reversed_list {
+    [x, ..xs] if x == "" -> xs
+    _ -> reversed_list
+  }
+  |> list.reverse
 }
 
 /// Chunks input by blank lines, lists are reverse order
