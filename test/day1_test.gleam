@@ -22,3 +22,9 @@ pub fn day1_part1_test() {
 
   assert ans == 24_000
 }
+
+pub fn day1_part2_test() {
+  let ans = day1.part2(example_input)
+
+  assert ans == 45_000
+}
